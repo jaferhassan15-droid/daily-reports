@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة المدير</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <button class="back-btn" onclick="goBack()">← العودة</button>
+            <h1>لوحة المدير</h1>
+            <button class="export-btn" onclick="exportTable()">📸 تحميل التقرير كصورة</button>
+        </header>
+        
+        <main class="main-content">
+            <div class="dashboard-content">
+                <div class="section-header">
+                    <h2>تقارير اليوم</h2>
+                    <span id="current-date"></span>
+                </div>
+                
+                <div id="reports-table-container">
+                    <table class="reports-table" id="reportsTable">
+                        <thead>
+                            <tr>
+                                <th>الاسم</th>
+                                <th>الكمية</th>
+                                <th>الملاحظات</th>
+                                <th>الوقت</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reportsTableBody">
+                            <!-- Reports will be populated here -->
+                        </tbody>
+                    </table>
+                    
+                    <div class="no-reports" id="noReports" style="display: none;">
+                        <p>لا توجد تقارير اليوم</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

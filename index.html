@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام التقارير</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-top">
+                <h1>نظام التقارير اليومية</h1>
+                <div class="status-bar">
+                    <div class="date-display" id="dateDisplay">
+                        <span class="date-icon">📅</span>
+                        <span id="currentDate">جاري التحميل...</span>
+                    </div>
+                    <div class="connection-status" id="connectionStatus">
+                        <span class="status-icon" id="statusIcon">🔄</span>
+                        <span id="statusText">جاري الفحص...</span>
+                    </div>
+                </div>
+            </div>
+            <div class="header-content">
+                <p>مرحباً بك</p>
+                <p>اختر اسمك للمتابعة وإرسال تقريرك اليومي</p>
+            </div>
+        </header>
+        
+                
+        <main class="main-content">
+            <div class="workers-container">
+                <div class="workers-header">
+                    <h2>فريق العمل</h2>
+                    <div class="workers-count">3 عمال</div>
+                </div>
+                
+                <div class="users-grid">
+                    <button class="user-btn" onclick="goToEntry('سعد')">
+                        <div class="user-avatar">س</div>
+                        <div class="user-info">
+                            <span class="user-name">سعد</span>
+                            <div class="user-role">عامل كاز</div>
+                        </div>
+                        <div class="user-status online"></div>
+                    </button>
+                    
+                    <button class="user-btn" onclick="goToEntry('طارق')">
+                        <div class="user-avatar">ط</div>
+                        <div class="user-info">
+                            <span class="user-name">طارق</span>
+                            <div class="user-role">عامل كاز</div>
+                        </div>
+                        <div class="user-status online"></div>
+                    </button>
+                    
+                    <button class="user-btn" onclick="goToEntry('مشتاق')">
+                        <div class="user-avatar">م</div>
+                        <div class="user-info">
+                            <span class="user-name">مشتاق</span>
+                            <div class="user-role">عامل كاز</div>
+                        </div>
+                        <div class="user-status online"></div>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="manager-section">
+                <div class="manager-login-badge">
+                    <span class="badge-icon">🔐</span>
+                    دخول المدير
+                </div>
+                <button class="user-btn manager-btn" onclick="goToDashboard()">
+                    <div class="manager-avatar">
+                        <div class="avatar-bg"></div>
+                        <span>ح</span>
+                    </div>
+                    <div class="manager-info">
+                        <span class="manager-name">المدير</span>
+                        <div class="manager-subtitle">حيدر علوان</div>
+                        <div class="manager-role">مدير النظام</div>
+                    </div>
+                    <div class="manager-indicator"></div>
+                </button>
+            </div>
+        </main>
+        
+        <footer class="footer">
+            <p>أربعة مستخدمين - تقارير يومية - Next.js + Tailwind</p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

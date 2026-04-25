@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة العامل</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <button class="back-btn" onclick="goBack()">← العودة</button>
+            <h1 id="welcome-message">مرحباً بك</h1>
+            <div class="user-info-header">
+                <span class="user-role">عامل كاز</span>
+                <span id="currentDateHeader"></span>
+            </div>
+        </header>
+        
+        <main class="main-content">
+            <div class="worker-dashboard">
+                <div class="dashboard-grid">
+                    <!-- المضخات -->
+                    <div class="dashboard-card" onclick="goToPumps()">
+                        <div class="card-icon">⛽</div>
+                        <h3>المضخات</h3>
+                        <p>إدخال بيانات المضخات والكميات</p>
+                        <div class="card-arrow">←</div>
+                    </div>
+                    
+                    <!-- الصرفيات -->
+                    <div class="dashboard-card" onclick="goToDebts()">
+                        <div class="card-icon">💰</div>
+                        <h3>الصرفيات</h3>
+                        <p>تتبع الصرفيات والمدفوعات</p>
+                        <div class="card-arrow">←</div>
+                    </div>
+                    
+                    <!-- الزبائن -->
+                    <div class="dashboard-card" onclick="goToCustomers()">
+                        <div class="card-icon">👥</div>
+                        <h3>الزبائن</h3>
+                        <p>إدارة بيانات الزبائن</p>
+                        <div class="card-arrow">←</div>
+                    </div>
+                    
+                    <!-- التقرير النهائي -->
+                    <div class="dashboard-card" onclick="goToFinalReport()">
+                        <div class="card-icon">📊</div>
+                        <h3>التقرير النهائي</h3>
+                        <p>ملخص شامل وتصدير التقرير</p>
+                        <div class="card-arrow">←</div>
+                    </div>
+                </div>
+                
+                <!-- Quick Stats -->
+                <div class="quick-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">📈</div>
+                        <div class="stat-info">
+                            <span class="stat-number" id="totalSales">0</span>
+                            <span class="stat-label">إجمالي المبيعات</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⏰</div>
+                        <div class="stat-info">
+                            <span class="stat-number" id="workHours">0</span>
+                            <span class="stat-label">ساعات العمل</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📝</div>
+                        <div class="stat-info">
+                            <span class="stat-number" id="reportsCount">0</span>
+                            <span class="stat-label">عدد التقارير</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التقرير النهائي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <button class="back-btn" onclick="goBack()">← العودة</button>
+            <h1>التقرير النهائي</h1>
+            <div class="user-info-header">
+                <span class="user-role">عامل كاز</span>
+                <span id="currentDateHeader"></span>
+            </div>
+        </header>
+        
+        <main class="main-content">
+            <div class="worker-info-center">
+                <div class="worker-info">
+                    <span class="user-role">عامل كاز</span>
+                    <span class="worker-name" id="selectedWorkerName">سعد</span>
+                </div>
+                <span id="currentDateHeader"></span>
+            </div>
+            
+            <div class="final-report-container">
+                <!-- Report Header -->
+                <div class="report-header" id="reportHeader">
+                    <h2>تقرير العمل اليومي</h2>
+                    <div class="report-info">
+                        <div class="info-item">
+                            <span class="label">التاريخ:</span>
+                            <span class="value" id="reportDate"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">الموظف:</span>
+                            <span class="value" id="reportEmployee"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">الوردية:</span>
+                            <span class="value" id="reportShift"></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Summary Cards -->
+                <div class="summary-cards">
+                    <div class="summary-card sales">
+                        <div class="card-icon">💰</div>
+                        <div class="card-content">
+                            <h3>إجمالي المبيعات</h3>
+                            <span class="card-value" id="totalSales">0 د.ع</span>
+                        </div>
+                    </div>
+                    <div class="summary-card liters">
+                        <div class="card-icon">⛽</div>
+                        <div class="card-content">
+                            <h3>إجمالي اللترات</h3>
+                            <span class="card-value" id="totalLiters">0 لتر</span>
+                        </div>
+                    </div>
+                    <div class="summary-card transactions">
+                        <div class="card-icon">📊</div>
+                        <div class="card-content">
+                            <h3>عدد العمليات</h3>
+                            <span class="card-value" id="totalTransactions">0</span>
+                        </div>
+                    </div>
+                    <div class="summary-card debts">
+                        <div class="card-icon">💳</div>
+                        <div class="card-content">
+                            <h3>الديون الجديدة</h3>
+                            <span class="card-value" id="newDebts">0 د.ع</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Detailed Tables -->
+                <div class="report-sections">
+                    <!-- Pumps Report -->
+                    <div class="report-section">
+                        <h3>تفاصيل المضخات</h3>
+                        <div class="table-container">
+                            <table class="report-table">
+                                <thead>
+                                    <tr>
+                                        <th>المضخة</th>
+                                        <th>نوع الوقود</th>
+                                        <th>الكمية (لتر)</th>
+                                        <th>السعر (د.ع)</th>
+                                        <th>عدد العمليات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="pumpsTableBody">
+                                    <!-- Data will be populated here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Debts Report -->
+                    <div class="report-section">
+                        <h3>الديون والمسددات</h3>
+                        <div class="table-container">
+                            <table class="report-table">
+                                <thead>
+                                    <tr>
+                                        <th>الزبون</th>
+                                        <th>الدين الجديد (د.ع)</th>
+                                        <th>المسدد (د.ع)</th>
+                                        <th>الرصيد (د.ع)</th>
+                                        <th>الحالة</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="debtsTableBody">
+                                    <!-- Data will be populated here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Customers Activity -->
+                    <div class="report-section">
+                        <h3>نشاط الزبائن</h3>
+                        <div class="table-container">
+                            <table class="report-table">
+                                <thead>
+                                    <tr>
+                                        <th>اسم الزبون</th>
+                                        <th>نوع السيارة</th>
+                                        <th>الوقود</th>
+                                        <th>الكمية (لتر)</th>
+                                        <th>المبلغ (د.ع)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="customersTableBody">
+                                    <!-- Data will be populated here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Notes Section -->
+                <div class="notes-section">
+                    <h3>ملاحظات اليوم</h3>
+                    <textarea class="notes-textarea" id="dailyNotes" rows="4" placeholder="أدخل ملاحظات اليوم..."></textarea>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="report-actions">
+                    <button class="btn-primary" onclick="saveReport()">حفظ التقرير</button>
+                    <button class="btn-success" onclick="exportReport()">📸 تصدير كصورة</button>
+                    <button class="btn-secondary" onclick="printReport()">🖨️ طباعة</button>
+                    <button class="btn-info" onclick="sendReport()">📧 إرسال</button>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الصرفيات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <button class="back-btn" onclick="goBack()">← العودة</button>
+            <h1 class="center-title">الصرفيات</h1>
+        </header>
+        
+        <!-- Date Section -->
+        <div class="date-section">
+            <h2 id="currentDateHeader"></h2>
+        </div>
+        
+        <main class="main-content">
+            <!-- Worker Info Section -->
+            <div class="worker-info-section">
+                <div class="worker-info-card">
+                    <div class="worker-avatar">
+                        <span class="worker-icon">💰</span>
+                    </div>
+                    <div class="worker-details">
+                        <h2 class="worker-name" id="selectedWorkerName">سعد</h2>
+                        <p class="worker-role">عامل كاز</p>
+                    </div>
+                    <div class="date-display">
+                        <span id="currentDateHeader"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Spending Management Section -->
+            <div class="spending-management">
+                <!-- Quick Stats Cards -->
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-content">
+                            <h3>مجموع الصرفيات</h3>
+                            <p class="stat-value" id="totalDebts">0.00</p>
+                            <span class="stat-unit">د.ع</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-content">
+                            <h3>عدد الصرفيات</h3>
+                            <p class="stat-value" id="spendingCount">0</p>
+                            <span class="stat-unit">صرفية</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Spending Table Section -->
+                <div class="spending-table-section">
+                    <div class="section-header">
+                        <h2>تفاصيل الصرفيات</h2>
+                        <div class="table-actions">
+                            <button class="btn-icon" onclick="addNewDebtRow()" title="إضافة صرفية جديدة">
+                                <span>➕</span>
+                            </button>
+                            <button class="btn-icon btn-danger" onclick="deleteLastDebtRow()" title="حذف آخر صرفية">
+                                <span>➖</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="spending-table">
+                            <thead>
+                                <tr>
+                                    <th class="col-serial">#</th>
+                                    <th class="col-type">نوع الصرفية</th>
+                                    <th class="col-price">السعر (د.ع)</th>
+                                    <th class="col-actions">إجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="spendingTableBody">
+                                <!-- Initial empty row -->
+                                <tr class="empty-state">
+                                    <td colspan="4">
+                                        <div class="empty-message">
+                                            <span class="empty-icon">📝</span>
+                                            <p>لا توجد صرفيات مسجلة</p>
+                                            <button class="btn-primary" onclick="addNewDebtRow()">إضافة أول صرفية</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Save Button Section -->
+                <div class="save-button-section">
+                    <button class="btn-primary save-btn" onclick="saveDebts()">
+                        <span class="btn-icon">💾</span>
+                        حفظ الصرفيات
+                    </button>
+                </div>
+
+                <!-- Summary & Actions Section -->
+                <div class="summary-actions-section">
+                    <div class="summary-card">
+                        <h3>ملخص الصرفيات</h3>
+                        <div class="summary-grid">
+                            <div class="summary-item">
+                                <label>مجموع الصرفيات:</label>
+                                <div class="input-group">
+                                    <input type="number" class="summary-input" id="totalDebtsInput" placeholder="0.00" min="0" step="0.01" readonly>
+                                    <span class="input-suffix">د.ع</span>
+                                </div>
+                            </div>
+                            <div class="summary-item">
+                                <label>عدد الصرفيات:</label>
+                                <div class="input-group">
+                                    <input type="number" class="summary-input" id="spendingCountInput" placeholder="0" min="0" readonly>
+                                    <span class="input-suffix">صرفية</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                                    </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
